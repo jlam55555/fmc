@@ -1,8 +1,1039 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title></title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content=
+  "width=device-width, initial-scale=1.0">
+  <title>For my Cindyrella</title>
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+  :root {
+  --paper: #f8f5ed;
+  --paper-dark: #eee8da;
+  --green: #244333;
+  --green-light: #46634e;
+  --red: #873e42;
+  --gold: #b99a63;
+  --ink: #34372f;
+  --muted: #898578;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.8;
+  }
+
+  button { font: inherit; }
+
+  /* ENVELOPE INTRO */
+
+  .intro {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, #ffffff 0%, transparent 65%),
+    var(--paper);
+  transition: opacity 1s, transform 1s;
+  }
+
+  .intro.hidden {
+  opacity: 0;
+  transform: translateY(-25px);
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  }
+
+  .eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  }
+
+  .intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(34px, 6vw, 54px);
+  line-height: 1.3;
+  margin: 18px 0 8px;
+  color: var(--green);
+  }
+
+  .intro h1 em {
+  color: var(--red);
+  }
+
+  .intro-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 38px;
+  }
+
+  .envelope {
+  width: min(340px, 85vw);
+  height: 220px;
+  position: relative;
+  perspective: 1000px;
+  cursor: pointer;
+  margin-bottom: 35px;
+  filter: drop-shadow(0 12px 16px #413a2820);
+  }
+
+  .envelope-body {
+  position: absolute;
+  inset: 0;
+  background: #e8ddc8;
+  border-radius: 3px;
+  z-index: 2;
+  box-shadow: inset 0 0 20px #b6a68b30;
+  }
+
+  .envelope-letter {
+  position: absolute;
+  width: 88%;
+  height: 90%;
+  left: 6%;
+  top: 5%;
+  background: #fffdf7;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Playfair Display', serif;
+  color: #244333;
+  font-style: italic;
+  transition: transform 1s ease;
+  box-shadow: 0 0 8px #0001;
+  }
+
+  .envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #d8c7a9;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  transform-origin: top center;
+  transition: transform .9s ease;
+  z-index: 4;
+  filter: drop-shadow(0 2px 2px #0001);
+  }
+
+  .envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+  }
+
+  .envelope.open .envelope-letter {
+  transform: translateY(-110px);
+  z-index: 3;
+  }
+
+  .envelope.open .wax-seal {
+  opacity: 0;
+  }
+
+  .wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #873e42;
+  color: #ead8b9;
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+  z-index: 5;
+  box-shadow: 0 2px 5px #0003;
+  }
+
+  .open-hint {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green);
+  animation: breathe 2s infinite;
+  }
+
+  @keyframes breathe {
+  50% { opacity: .45; }
+  }
+
+  /* MAIN CONTENT */
+
+  #main {
+  display: none;
+  opacity: 0;
+  transition: opacity 1.2s;
+  }
+
+  #main.visible {
+  display: block;
+  opacity: 1;
+  }
+
+  .section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 100px 28px;
+  }
+
+  .section-label {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 10px;
+  color: var(--gold);
+  margin-bottom: 18px;
+  text-align: center;
+  }
+
+  h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--green);
+  text-align: center;
+  margin: 0 0 28px;
+  }
+
+  h2 em { color: var(--red); }
+
+  .letter {
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: center;
+  }
+
+  .letter p {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 2;
+  margin: 18px 0;
+  }
+
+  .letter .salutation {
+  font-size: 23px;
+  font-style: italic;
+  color: var(--green);
+  }
+
+  .signature {
+  font-family: 'Great Vibes', cursive;
+  color: var(--red);
+  font-size: 38px;
+  margin-top: 25px;
+  }
+
+  /* DIVIDER */
+
+  .divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--gold);
+  font-size: 16px;
+  }
+
+  .divider::before,
+  .divider::after {
+  content: "";
+  height: 1px;
+  width: 65px;
+  background: #d8cbb5;
+  }
+
+  /* PHOTO GALLERY */
+
+  .gallery-section {
+  background: #f0ebdf;
+  padding: 90px 20px 110px;
+  }
+
+  .gallery-inner {
+  max-width: 1050px;
+  margin: auto;
+  }
+
+  .gallery-intro {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 15px;
+  margin: -10px auto 48px;
+  }
+
+  .gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 23px;
+  }
+
+  .photo-card {
+  min-width: 0;
+  cursor: pointer;
+  transition: transform .3s;
+  }
+
+  .photo-card:hover { transform: translateY(-5px); }
+
+  .photo-frame {
+  background: white;
+  padding: 9px 9px 13px;
+  box-shadow: 0 5px 18px #342c1b12;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .3s;
+  }
+
+  .photo-card:hover .photo-frame {
+  transform: rotate(0deg);
+  }
+
+  .photo-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #e1dacb;
+  }
+
+  .photo-caption {
+  font-family: 'Great Vibes', cursive;
+  font-size: 23px;
+  color: var(--green);
+  text-align: center;
+  padding-top: 8px;
+  line-height: 1.4;
+  }
+
+  /* PHOTO VIEWER */
+
+  .lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #171b18ed;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  }
+
+  .lightbox.active { display: flex; }
+
+  .lightbox img {
+  max-width: 90vw;
+  max-height: 78vh;
+  object-fit: contain;
+  }
+
+  .lightbox-caption {
+  position: absolute;
+  bottom: 30px;
+  color: #f7f1e5;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 17px;
+  }
+
+  .lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 34px;
+  cursor: pointer;
+  }
+
+  .lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: none;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+  padding: 15px;
+  }
+
+  .lightbox-arrow.prev { left: 10px; }
+  .lightbox-arrow.next { right: 10px; }
+
+  /* CLOSING */
+
+  .closing {
+  text-align: center;
+  padding: 110px 25px 120px;
+  background: var(--green);
+  color: #f6f0e4;
+  position: relative;
+  overflow: hidden;
+  }
+
+  .closing .section-label { color: #d5bb8c; }
+
+  .closing h2 {
+  color: #f6f0e4;
+  max-width: 650px;
+  margin: 0 auto 25px;
+  }
+
+  .closing p {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 2;
+  max-width: 520px;
+  margin: auto;
+  color: #e8e0d1;
+  }
+
+  .closing .chinese {
+  color: #e4cba0;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin-top: 40px;
+  letter-spacing: 4px;
+  }
+
+  .closing .signature {
+  color: #e5cda3;
+  margin-top: 30px;
+  }
+
+  footer {
+  background: #193326;
+  color: #c2b99f;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 20px;
+  }
+
+  /* SNOW */
+
+  .snow {
+  position: fixed;
+  top: -10px;
+  z-index: 15;
+  pointer-events: none;
+  color: white;
+  opacity: .65;
+  animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* MOBILE */
+
+  @media(max-width: 650px) {
+  .section { padding: 75px 24px; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px 15px; }
+  .photo-caption { font-size: 20px; }
+  .letter p { font-size: 16px; }
+  .closing { padding: 85px 25px; }
+  }
+
+  @media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  }
+  </style>
+  <style>
+  /* Video surprise at the bottom */
+  .video-surprise {
+  text-align: center;
+  padding: 75px 20px 100px;
+  }
+
+  .video-hint {
+  color: var(--muted, #8b8175);
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+  }
+
+  .video-trigger {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  background: #f8f3e9;
+  border: 1px solid #ded2bd;
+  border-radius: 4px;
+  padding: 24px 38px;
+  color: #51483e;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+  font-family: inherit;
+  }
+
+  .video-trigger:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #00000012;
+  }
+
+  .video-icon {
+  color: #963f48;
+  font-size: 1.2rem;
+  border: 1px solid #963f48;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding-left: 3px;
+  }
+
+  .video-subtitle {
+  font-size: .75rem;
+  color: #9a8e7e;
+  letter-spacing: .08em;
+  }
+
+  /* Popup overlay */
+  .video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(25, 29, 24, .88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+  }
+
+  .video-modal.active {
+  opacity: 1;
+  visibility: visible;
+  }
+
+  .video-modal-content {
+  position: relative;
+  background: #f8f3e9;
+  width: min(700px, 100%);
+  padding: 35px;
+  text-align: center;
+  border-radius: 5px;
+  transform: translateY(15px);
+  transition: transform .3s;
+  }
+
+  .video-modal.active .video-modal-content {
+  transform: translateY(0);
+  }
+
+  .video-close {
+  position: absolute;
+  top: 8px;
+  right: 15px;
+  border: none;
+  background: none;
+  color: #71675b;
+  font-size: 2rem;
+  cursor: pointer;
+  }
+
+  .video-modal-label {
+  color: #963f48;
+  font-size: .7rem;
+  letter-spacing: .16em;
+  }
+
+  .video-modal-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: normal;
+  color: #3f493d;
+  margin: 12px 0 22px;
+  }
+
+  .video-modal-content video {
+  width: 100%;
+  max-height: 65vh;
+  background: #222;
+  border-radius: 3px;
+  }
+
+  .video-caption {
+  color: #8b8175;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.4rem;
+  margin-top: 18px;
+  }
+
+  @media (max-width: 600px) {
+  .video-modal-content {
+    padding: 30px 16px 20px;
+  }
+  }
+
+  .password-prompt {
+  display: none;
+  text-align: center;
+  margin: 25px auto;
+  max-width: 320px;
+  animation: fadeIn .4s ease;
+  }
+
+  .password-prompt.visible {
+  display: block;
+  }
+
+  .password-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem;
+  color: #963f48;
+  margin-bottom: 5px;
+  }
+
+  .password-description {
+  color: #81776b;
+  font-size: .9rem;
+  margin-bottom: 15px;
+  }
+
+  #passwordForm {
+  display: flex;
+  gap: 8px;
+  }
+
+  #passwordInput {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #d8cbb7;
+  border-radius: 3px;
+  background: #fffdf8;
+  font: inherit;
+  outline: none;
+  }
+
+  #passwordInput:focus {
+  border-color: #963f48;
+  }
+
+  #passwordForm button {
+  padding: 10px 14px;
+  background: #963f48;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font: inherit;
+  }
+
+  .password-error {
+  color: #963f48;
+  font-size: .85rem;
+  min-height: 20px;
+  margin-top: 10px;
+  }
+
+  @keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+  }
+  </style>
 </head>
 <body>
+  <!-- ENVELOPE INTRO -->
+  <section class="intro" id="intro">
+    <div class="eyebrow">
+      December 25 · 2026
+    </div>
+    <h1>from your jiraffe</h1>
+    <div class="intro-note">
+      (sorry for the vibe coding, i'm trying something)
+    </div>
+    <div class="envelope" id="envelope" role="button" tabindex="0"
+    aria-label="Open your Christmas letter">
+      <div class="envelope-letter">
+        for my bb ♡
+      </div>
+      <div class="envelope-body"></div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">
+        J ♥ C
+      </div>
+    </div>
+    <div class="password-prompt" id="passwordPrompt">
+      <p class="password-heading">A little secret ♡</p>
+      <p class="password-description">What's my password?</p>
+      <form id="passwordForm" name="passwordForm">
+        <input type="password" id="passwordInput" placeholder=
+        "Enter the password..." autocomplete="off" required="">
+        <button type="submit">Unlock ♡</button>
+      </form>
+      <p class="password-error" id="passwordError"></p>
+    </div>
+    <div class="open-hint">
+      Click the seal to enter the secret
+    </div>
+  </section><!-- MAIN LETTER -->
+  <main id="main">
+    <section class="section">
+      <div class="section-label">
+        The year of all time
+      </div>
+      <h2>To my <em>sun</em>, my <em>world</em>, my
+      <em>辣辣</em>,</h2>
+      <div class="letter">
+        <p>You saved me. This year. The year of all time.</p>
+        <p>Up until now, I worked my butt off. I had a good job,
+        productive interests, flourishing hobbies. But I had a hard
+        time asking the hard questions. What do I want to dedicate
+        the rest of my life to? What will keep motivating me
+        outside of work, when things change and I'm out of my
+        comfort zone? What was all this hard work for? When I have
+        money and success, who is it all for?</p>
+        <p>This year, I met my foil. A little birdie, so different
+        yet so similar. Wanting so hard to prove herself to the
+        world, yet you proved yourself to me instantly. (Yes, from
+        the beginning, when you presented yourself as a studious,
+        boring girl who didn't like partying and had similar to my
+        boring food tastes.) With each passing day, you teach me by
+        example what the important things are in life, the struggle
+        of humanity, and the warmth in other people. Without you I
+        wouldn't have learned desire nor how to be compassionate
+        nor how to communicate. I didn't know how much it hurt when
+        you hurt or how much of a monster I feel when I hurt you. I
+        didn't know what love is.</p>
+        <p>Let's continue to save each other, teach each other new
+        things, and become better people.</p>
+        <div class="signature">
+          your rock ♡
+        </div>
+      </div>
+    </section>
+    <div class="divider">
+      ✧ ❧ ✧
+    </div><!-- PHOTO ALBUM -->
+    <section class="gallery-section">
+      <div class="gallery-inner">
+        <div class="section-label">
+          Our little collection
+        </div>
+        <h2>jiraffe's 2026 (PG) highlights!</h2>
+      </div>
+      <div class="gallery-intro">
+        A brief rebuttal to your book<br>
+        (the recency bias is real, this is more 2nd-half-of-2026)
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section><!-- CLOSING MESSAGE -->
+    <section class="closing">
+      <div class="section-label">
+        Looking forward
+      </div>
+      <h2>All I want for <em>Christmas</em> is <em>you</em>.</h2>
+      <p>Let's keep making ourselves better, more than the sum of
+      our parts, and one day we'll be able to enjoy Christmases
+      together. Study hard, my little birdie.</p>
+      <div class="chinese">
+        聖誕快樂 ♡
+      </div>
+    </section><!-- Hidden video surprise -->
+    <section class="video-surprise">
+      <p class="video-hint">♡ One last little surprise
+      ♡</p><button class="video-trigger" id=
+      "videoTrigger"><span class="video-icon">▶</span> <span>A
+      little memory I saved for you</span> <span class=
+      "video-subtitle">Open when you're ready</span></button>
+    </section><!-- Video popup -->
+    <div class="video-modal" id="videoModal" aria-hidden="true">
+      <div class="video-modal-content">
+        <button class="video-close" id="videoClose" aria-label=
+        "Close">×</button>
+        <p class="video-modal-label">MY FAVORITE VIDEO OF THE
+        YEAR</p>
+        <h2>please never change bb</h2><video id="favoriteVideo"
+        controls="" playsinline><source src="images/favorite.mp4"
+        type="video/mp4"> Your browser does not support this
+        video.</video>
+        <p class="video-caption">second place is getting rejected
+        by the 🐮</p>
+      </div>
+    </div>
+    <footer>
+      (check back on this website every so often -- maybe something
+      new will appear :))<br>
+      -- your jiraffe, who doesn't know how to make websites
+      anymore
+    </footer>
+  </main><!-- FULL SCREEN PHOTO VIEWER -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal=
+  "true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="closeLightbox" aria-label=
+    "Close">×</button> <button class="lightbox-arrow prev" id=
+    "prevPhoto" aria-label="Previous photo">‹</button> <img id=
+    "lightboxImage" src="" alt=""> <button class=
+    "lightbox-arrow next" id="nextPhoto" aria-label=
+    "Next photo">›</button>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+  <script>
+
+  /* ==========================================
+   CUSTOMIZE YOUR PHOTOGRAPHS HERE
+   ==========================================
+  */
+
+  const photos = [
+  { src: "images/heart.jpg", caption: "we tried" },
+  { src: "images/look.jpg", caption: "your look melts me" },
+  { src: "images/bangs.jpg", caption: "seducing me during calls" },
+  { src: "images/friends.jpg", caption: "meeting and hearing about your friends" },
+  { src: "images/lighting.jpg", caption: "my amazing photography skills" },
+  { src: "images/face.jpg", caption: "your very flexible face" },
+  { src: "images/hair.jpg", caption: "glorious hair (and more calls)" },
+  { src: "images/sleep.jpg", caption: "sleeping together (and yet more more calls)" },
+  { src: "images/fingers.jpg", caption: "whatever you seducing me with here" },
+  ];
+
+
+  /* ==========================================
+   ENVELOPE OPENING
+   ========================================== */
+
+  const envelope = document.getElementById('envelope');
+  const passwordPrompt = document.getElementById('passwordPrompt');
+  const passwordForm = document.getElementById('passwordForm');
+  const passwordInput = document.getElementById('passwordInput');
+  const passwordError = document.getElementById('passwordError');
+
+  let unlocked = false;
+
+  function showPasswordPrompt() {
+  if (unlocked) return;
+
+  passwordPrompt.classList.add('visible');
+  passwordInput.focus();
+  }
+
+  envelope.addEventListener('click', showPasswordPrompt);
+
+  envelope.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    showPasswordPrompt();
+  }
+  });
+
+  passwordForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const secret = ['yum', 'my', 'food'].join('');
+  const attempt = passwordInput.value.toLowerCase().replace(/\s/g, '');
+
+  if (attempt === secret) {
+    unlocked = true;
+    passwordError.textContent = '';
+    passwordPrompt.classList.remove('visible');
+
+    // Open the envelope, then reveal the letter and page.
+    envelope.classList.add('open');
+
+    setTimeout(() => {
+      document.getElementById('intro').classList.add('hidden');
+      document.getElementById('main').classList.add('visible');
+      document.body.style.overflow = 'auto';
+      startSnow();
+    }, 900);
+  } else {
+    passwordError.textContent = 'Hmm... try again, my little 豆花 ♡';
+    passwordInput.value = '';
+    passwordInput.focus();
+  }
+  });
+
+  /* ==========================================
+   BUILD PHOTO GALLERY
+   ========================================== */
+
+  const gallery = document.getElementById("gallery");
+
+  photos.forEach((photo, index) => {
+
+  const card = document.createElement("div");
+  card.className = "photo-card";
+
+  const frame = document.createElement("div");
+  frame.className = "photo-frame";
+
+  // Alternating slight rotations for scrapbook effect
+  const tilt = [-1.2, 0.8, -0.5, 1.1, -0.8, 0.6][index % 6];
+  frame.style.setProperty("--tilt", tilt + "deg");
+
+  const img = document.createElement("img");
+  img.src = photo.src;
+  img.alt = photo.caption;
+  img.loading = "lazy";
+
+  img.onerror = () => {
+    img.alt = "Add your photo: " + photo.src;
+    img.style.background =
+      "linear-gradient(135deg, #e8dfcf, #d7cbb8)";
+  };
+
+  const caption = document.createElement("div");
+  caption.className = "photo-caption";
+  caption.textContent = photo.caption;
+
+  frame.appendChild(img);
+  card.appendChild(frame);
+  card.appendChild(caption);
+
+  card.addEventListener("click", () => openPhoto(index));
+
+  gallery.appendChild(card);
+  });
+
+
+  /* ==========================================
+   PHOTO VIEWER
+   ========================================== */
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+
+  let currentPhoto = 0;
+
+  function openPhoto(index) {
+  currentPhoto = index;
+  updatePhoto();
+  lightbox.classList.add("active");
+  document.body.style.overflow = "hidden";
+  }
+
+  function updatePhoto() {
+  const photo = photos[currentPhoto];
+  lightboxImage.src = photo.src;
+  lightboxImage.alt = photo.caption;
+  lightboxCaption.textContent = photo.caption;
+  }
+
+  function closePhoto() {
+  lightbox.classList.remove("active");
+  document.body.style.overflow = "auto";
+  }
+
+  function changePhoto(direction) {
+  currentPhoto =
+    (currentPhoto + direction + photos.length) % photos.length;
+  updatePhoto();
+  }
+
+  document.getElementById("closeLightbox")
+  .addEventListener("click", closePhoto);
+
+  document.getElementById("prevPhoto")
+  .addEventListener("click", () => changePhoto(-1));
+
+  document.getElementById("nextPhoto")
+  .addEventListener("click", () => changePhoto(1));
+
+  lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) closePhoto();
+  });
+
+  document.addEventListener("keydown", (e) => {
+  if (!lightbox.classList.contains("active")) return;
+
+  if (e.key === "Escape") closePhoto();
+  if (e.key === "ArrowLeft") changePhoto(-1);
+  if (e.key === "ArrowRight") changePhoto(1);
+  });
+
+
+  /* ==========================================
+   SUBTLE SNOWFALL
+   ========================================== */
+
+  function startSnow() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return;
+
+  setInterval(() => {
+    if (document.hidden) return;
+
+    const flake = document.createElement("div");
+    flake.className = "snow";
+    flake.textContent = Math.random() > 0.5 ? "❄" : "✧";
+
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.fontSize = (8 + Math.random() * 10) + "px";
+    flake.style.animationDuration = (7 + Math.random() * 8) + "s";
+
+    document.body.appendChild(flake);
+
+    setTimeout(() => flake.remove(), 16000);
+  }, 700);
+  }
+
+  // Prevent scrolling behind the unopened envelope
+    document.body.style.overflow = "hidden";
+
+    const videoModal = document.getElementById('videoModal');
+  const videoTrigger = document.getElementById('videoTrigger');
+  const videoClose = document.getElementById('videoClose');
+  const favoriteVideo = document.getElementById('favoriteVideo');
+
+  function openVideo() {
+  videoModal.classList.add('active');
+  videoModal.setAttribute('aria-hidden', 'false');
+  favoriteVideo.play().catch(() => {});
+  }
+
+  function closeVideo() {
+  videoModal.classList.remove('active');
+  videoModal.setAttribute('aria-hidden', 'true');
+  favoriteVideo.pause();
+  favoriteVideo.currentTime = 0;
+  }
+
+  videoTrigger.addEventListener('click', openVideo);
+  videoClose.addEventListener('click', closeVideo);
+
+  videoModal.addEventListener('click', (event) => {
+  if (event.target === videoModal) closeVideo();
+  });
+
+  document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeVideo();
+  });
+
+  </script>
 </body>
 </html>
